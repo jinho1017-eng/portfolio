@@ -1,0 +1,295 @@
+/* 1. 색상·폰트·간격을 변수로 정의 */
+:root {
+  --bg-color: #ffffff;
+  --text-color: #222222;
+  --primary-color: #3b82f6;
+  --card-bg: #f3f4f6;
+  --font-main: "Noto Sans KR", sans-serif;
+  --spacing: 1rem;
+}
+
+/* 2. 다크 모드용 변수 */
+[data-theme="dark"] {
+  --bg-color: #121212;
+  --text-color: #eeeeee;
+  --card-bg: #1e1e1e;
+}
+
+/* 3. 기본 스타일 */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-main);
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  line-height: 1.6;
+}
+
+section {
+  padding: 4rem var(--spacing);
+}
+
+a {
+  color: var(--primary-color);
+}
+
+/* 4. 상단 메뉴 (모바일 기본): Flexbox */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: var(--bg-color);
+  transition: background-color 0.3s, box-shadow 0.3s;
+}
+
+header.scrolled {
+  background-color: var(--card-bg);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  padding: var(--spacing);
+}
+
+#menu-toggle {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  color: var(--text-color);
+  cursor: pointer;
+}
+
+#theme-toggle {
+  background: none;
+  border: none;
+  font-size: 1.25rem;
+  cursor: pointer;
+}
+
+nav ul {
+  display: none;
+  flex-direction: column;
+  width: 100%;
+  gap: 0.5rem;
+  margin-top: var(--spacing);
+  list-style: none;
+}
+
+nav ul.active {
+  display: flex;
+}
+
+/* 5. Hero */
+#hero {
+  text-align: center;
+  padding: 6rem var(--spacing);
+}
+
+#hero p {
+  margin: var(--spacing) 0 2rem;
+}
+
+/* 6. 버튼 모양 링크 (hover + transition) */
+#hero a {
+  display: inline-block;
+  padding: 0.75rem 1.5rem;
+  margin: 0.25rem;
+  border: 2px solid var(--primary-color);
+  border-radius: 8px;
+  text-decoration: none;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+#hero a:hover {
+  background-color: var(--primary-color);
+  color: #ffffff;
+}
+
+/* 7. About 이미지 */
+#about img {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin: var(--spacing) 0;
+}
+
+/* 8. Skills 목록 */
+#skills ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  list-style: none;
+}
+
+#skills li {
+  padding: 0.5rem 1rem;
+  background-color: var(--card-bg);
+  border-radius: 999px;
+}
+
+/* 9. Projects 카드 영역: Grid */
+#project-status {
+  margin-bottom: var(--spacing);
+}
+
+#project-status button {
+  margin-top: 0.5rem;
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 8px;
+  background-color: var(--primary-color);
+  color: #ffffff;
+  cursor: pointer;
+}
+
+#project-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: var(--spacing);
+}
+
+/* 10. 프로젝트 카드 */
+.project-card {
+  padding: var(--spacing);
+  background-color: var(--card-bg);
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.project-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+}
+
+.project-card h3 {
+  margin-bottom: 0.5rem;
+}
+
+.project-card p {
+  margin-bottom: 0.5rem;
+}
+
+/* 11. Contact 폼 */
+#contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  max-width: 500px;
+}
+
+#contact-form input,
+#contact-form textarea {
+  padding: 0.75rem;
+  border: 1px solid #cccccc;
+  border-radius: 8px;
+  font-family: inherit;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+}
+
+#contact-form button {
+  padding: 0.75rem;
+  border: none;
+  border-radius: 8px;
+  background-color: var(--primary-color);
+  color: #ffffff;
+  cursor: pointer;
+  transition: opacity 0.3s;
+}
+
+#contact-form button:hover {
+  opacity: 0.8;
+}
+
+.error-message {
+  color: #dc2626;
+  font-size: 0.875rem;
+  min-height: 1.25rem;
+}
+
+#contact-form .input-error {
+  border-color: #dc2626;
+}
+
+.success-message {
+  color: #16a34a;
+  font-weight: bold;
+}
+
+/* 12. Footer */
+footer {
+  text-align: center;
+  padding: 2rem var(--spacing);
+  background-color: var(--card-bg);
+}
+
+/* 13. 스크롤 탑 버튼 */
+#scroll-top {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  width: 48px;
+  height: 48px;
+  border: none;
+  border-radius: 50%;
+  background-color: var(--primary-color);
+  color: #ffffff;
+  font-size: 1.25rem;
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s, visibility 0.3s;
+}
+
+#scroll-top.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* 14. 스크롤 애니메이션 */
+.fade-in {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.6s, transform 0.6s;
+}
+
+.fade-in.visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* 15. 태블릿 (768px 이상) */
+@media (min-width: 768px) {
+  #menu-toggle {
+    display: none;
+  }
+
+  nav ul {
+    display: flex;
+    flex-direction: row;
+    width: auto;
+    margin-top: 0;
+  }
+
+  #hero h1 {
+    font-size: 3rem;
+  }
+}
+
+/* 16. 데스크톱 (1024px 이상) */
+@media (min-width: 1024px) {
+  section {
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+}

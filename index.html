@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>김진호 포트폴리오</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+
+  <header>
+    <nav>
+      <a href="#hero">김진호</a>
+      <button id="menu-toggle" aria-label="메뉴 열기">☰</button>
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><button id="theme-toggle" aria-label="다크 모드 전환">🌙</button></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+
+    <section id="hero">
+      <h1>안녕하세요, 김진호입니다.</h1>
+      <p>컴퓨터공학부 3학년입니다.</p>
+      <a href="#projects">프로젝트 보기</a>
+      <a href="#contact">연락하기</a>
+    </section>
+
+    <section id="about">
+      <h2>About Me</h2>
+      <img src="images/profile.jpg" alt="김진호의 프로필 사진">
+      <p>
+        경남대학교 컴퓨터공학부 3학년 김진호입니다.
+        Python으로 콘솔 퀴즈 게임을 만들며 클래스와 파일 입출력을 익혔고,
+        Docker와 Git으로 개발 환경과 버전 관리를 실습했습니다.
+        지금은 HTML, CSS, JavaScript로 웹의 동작 원리를 배우며
+        이 포트폴리오를 직접 만들고 있습니다.
+      </p>
+    </section>
+
+    <section id="skills">
+      <h2>Skills</h2>
+      <ul>
+        <li>Python</li>
+        <li>Git / GitHub</li>
+        <li>Docker</li>
+      </ul>
+    </section>
+
+    <section id="projects">
+      <h2>Projects</h2>
+      <div id="project-status" aria-live="polite"></div>
+      <div id="project-list"></div>
+    </section>
+
+    <section id="contact">
+      <h2>Contact</h2>
+      <form id="contact-form">
+
+        <label for="name">이름</label>
+        <input type="text" id="name" name="name">
+        <span class="error-message" id="name-error"></span>
+
+        <label for="email">이메일</label>
+        <input type="text" id="email" name="email">
+        <span class="error-message" id="email-error"></span>
+
+        <label for="message">메시지</label>
+        <textarea id="message" name="message"></textarea>
+        <span class="error-message" id="message-error"></span>
+
+        <button type="submit">보내기</button>
+        <p class="success-message" id="form-success"></p>
+      </form>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>&copy; 2026 김진호</p>
+    <a href="https://github.com/jinho1017-eng">GitHub</a>
+  </footer>
+
+  <button id="scroll-top" aria-label="맨 위로 이동">↑</button>
+
+</body>
+</html>
