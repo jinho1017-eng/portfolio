@@ -656,6 +656,12 @@ nav ul a:hover {
   transition: border-color 0.2s;
 }
 
+/* 입력 예시 글자는 흐리게 */
+#contact-form input::placeholder {
+  color: var(--text-muted);
+  opacity: 0.7;
+}
+
 #contact-form textarea {
   min-height: 140px;
   resize: vertical;
