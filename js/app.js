@@ -69,14 +69,17 @@ scrollTopBtn.addEventListener('click', () => {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 });
 
-// 5. 다크 모드: 토글 + 로컬스토리지 저장
+// 5. 다크 모드: <html>의 .dark 클래스 토글 + 로컬스토리지 저장
 const themeToggle = document.querySelector('#theme-toggle');
 const root = document.documentElement;
 
+// 테마 상태('light' | 'dark') → 화면: 클래스, data-theme 속성, 버튼 글자를 한 번에 맞춤
 const applyTheme = (theme) => {
+  const isDark = theme === 'dark';
+  root.classList.toggle('dark', isDark); // 두 번째 인자가 true면 붙이고, false면 뗌
   root.setAttribute('data-theme', theme);
   // 버튼에는 "누르면 바뀔 테마" 이름을 표시
-  themeToggle.textContent = theme === 'dark' ? 'light' : 'dark';
+  themeToggle.textContent = isDark ? 'light' : 'dark';
 };
 
 // 보너스: 시스템(OS) 다크 모드 설정 감지
@@ -94,8 +97,10 @@ systemDarkQuery.addEventListener('change', () => {
   }
 });
 
+// 버튼 클릭 → .dark 클래스 토글(상태 전환) → 화면 반영 → 로컬스토리지 저장
 themeToggle.addEventListener('click', () => {
-  const nextTheme = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+  const isDark = root.classList.toggle('dark'); // 붙였으면 true, 뗐으면 false
+  const nextTheme = isDark ? 'dark' : 'light';
   applyTheme(nextTheme);
   localStorage.setItem('theme', nextTheme);
 });
