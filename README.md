@@ -29,9 +29,9 @@ GitHub API로 제 저장소 목록을 불러와 Projects 섹션에 보여주고,
 .
 ├── index.html        # 메인 페이지
 ├── css/
-│   └── style.css     # 전체 스타일
+│   └── styles.css    # 전체 스타일
 ├── js/
-│   └── main.js       # 모든 인터랙션과 API 연동
+│   └── app.js        # 모든 인터랙션과 API 연동
 ├── images/
 │   ├── profile.svg   # 프로필 캐릭터 일러스트 (직접 그린 SVG)
 │   └── screenshots/  # README용 스크린샷
