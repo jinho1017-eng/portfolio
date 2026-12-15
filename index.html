@@ -4,6 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>김진호 포트폴리오</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
   <link rel="stylesheet" href="css/style.css">
   <script src="js/main.js" defer></script>
 </head>
@@ -11,14 +14,16 @@
 
   <header>
     <nav>
-      <a href="#hero">김진호</a>
-      <button id="menu-toggle" aria-label="메뉴 열기">☰</button>
-      <ul>
+      <a href="#hero" class="logo">김진호</a>
+      <div class="nav-actions">
+        <button id="theme-toggle" aria-label="다크 모드 전환">dark</button>
+        <button id="menu-toggle" aria-label="메뉴 열기" aria-expanded="false" aria-controls="nav-menu">☰</button>
+      </div>
+      <ul id="nav-menu">
         <li><a href="#about">About</a></li>
         <li><a href="#skills">Skills</a></li>
         <li><a href="#projects">Projects</a></li>
         <li><a href="#contact">Contact</a></li>
-        <li><button id="theme-toggle" aria-label="다크 모드 전환">🌙</button></li>
       </ul>
     </nav>
   </header>
@@ -26,49 +31,90 @@
   <main>
 
     <section id="hero">
-      <h1>안녕하세요, 김진호입니다.</h1>
-      <p>컴퓨터공학부 3학년입니다.</p>
-      <a href="#projects">프로젝트 보기</a>
-      <a href="#contact">연락하기</a>
+      <div class="hero-text">
+        <p class="prompt"><span class="prompt-host">jinho@portfolio</span>:~$ <span id="typing-text" class="prompt-cmd">whoami</span></p>
+        <h1>안녕하세요,<br>김진호입니다.</h1>
+        <p class="hero-desc">작은 프로젝트를 하나씩 쌓으며 성장하는 컴퓨터공학부 3학년입니다.</p>
+        <div class="hero-buttons">
+          <a href="#projects" class="btn btn-primary">프로젝트 보기</a>
+          <a href="#contact" class="btn btn-outline">연락하기</a>
+        </div>
+      </div>
+      <div class="editor">
+        <p class="editor-tab">profile.json</p>
+        <dl class="profile">
+          <div>
+            <dt>school</dt>
+            <dd>경남대학교 컴퓨터공학부</dd>
+          </div>
+          <div>
+            <dt>year</dt>
+            <dd>3학년</dd>
+          </div>
+          <div>
+            <dt>learning</dt>
+            <dd>HTML, CSS, JavaScript</dd>
+          </div>
+          <div>
+            <dt>github</dt>
+            <dd><a href="https://github.com/jinho1017-eng" target="_blank" rel="noopener">jinho1017-eng</a></dd>
+          </div>
+        </dl>
+      </div>
     </section>
 
     <section id="about">
-      <h2>About Me</h2>
-      <img src="images/profile.jpg" alt="김진호의 프로필 사진">
-      <p>
-        경남대학교 컴퓨터공학부 3학년 김진호입니다.
-        Python으로 콘솔 퀴즈 게임을 만들며 클래스와 파일 입출력을 익혔고,
-        Docker와 Git으로 개발 환경과 버전 관리를 실습했습니다.
-        지금은 HTML, CSS, JavaScript로 웹의 동작 원리를 배우며
-        이 포트폴리오를 직접 만들고 있습니다.
-      </p>
+      <h2>About</h2>
+      <div class="about-content">
+        <img src="images/profile.svg" alt="안경을 쓰고 파란 후드티를 입은 김진호의 캐릭터 일러스트" width="180" height="180">
+        <p>
+          경남대학교 컴퓨터공학부 3학년 김진호입니다.
+          Python으로 콘솔 퀴즈 게임을 만들며 클래스와 파일 입출력을 익혔고,
+          Docker와 Git으로 개발 환경과 버전 관리를 실습했습니다.
+          지금은 HTML, CSS, JavaScript로 웹의 동작 원리를 배우며
+          이 포트폴리오를 직접 만들고 있습니다.
+        </p>
+      </div>
     </section>
 
     <section id="skills">
       <h2>Skills</h2>
-      <ul>
-        <li>Python</li>
-        <li>Git / GitHub</li>
-        <li>Docker</li>
-      </ul>
+      <div class="skill-groups">
+        <div>
+          <h3>언어</h3>
+          <ul>
+            <li>Python</li>
+            <li>JavaScript</li>
+            <li>HTML / CSS</li>
+          </ul>
+        </div>
+        <div>
+          <h3>도구</h3>
+          <ul>
+            <li>Git / GitHub</li>
+            <li>Docker</li>
+          </ul>
+        </div>
+      </div>
     </section>
 
     <section id="projects">
       <h2>Projects</h2>
       <div id="project-status" aria-live="polite"></div>
+      <div id="project-filter" class="project-filter" role="group" aria-label="언어별 프로젝트 필터"></div>
       <div id="project-list"></div>
     </section>
 
     <section id="contact">
       <h2>Contact</h2>
-      <form id="contact-form">
+      <form id="contact-form" novalidate>
 
         <label for="name">이름</label>
-        <input type="text" id="name" name="name">
+        <input type="text" id="name" name="name" autocomplete="name">
         <span class="error-message" id="name-error"></span>
 
         <label for="email">이메일</label>
-        <input type="text" id="email" name="email">
+        <input type="email" id="email" name="email" autocomplete="email">
         <span class="error-message" id="email-error"></span>
 
         <label for="message">메시지</label>
@@ -84,7 +130,9 @@
 
   <footer>
     <p>&copy; 2026 김진호</p>
-    <a href="https://github.com/jinho1017-eng">GitHub</a>
+    <ul class="footer-links">
+      <li><a href="https://github.com/jinho1017-eng" target="_blank" rel="noopener">GitHub</a></li>
+    </ul>
   </footer>
 
   <button id="scroll-top" aria-label="맨 위로 이동">↑</button>

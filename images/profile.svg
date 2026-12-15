@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <defs>
+    <clipPath id="circle">
+      <circle cx="100" cy="100" r="100"/>
+    </clipPath>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#22304d"/>
+      <stop offset="1" stop-color="#151c2c"/>
+    </linearGradient>
+  </defs>
+
+  <g clip-path="url(#circle)">
+    <!-- 배경 -->
+    <rect width="200" height="200" fill="url(#bg)"/>
+    <text x="22" y="58" font-family="Consolas, monospace" font-size="22" fill="#6ea8ff" opacity="0.35">&lt;/&gt;</text>
+    <text x="146" y="44" font-family="Consolas, monospace" font-size="18" fill="#7ee2a8" opacity="0.35">{ }</text>
+
+    <!-- 후드티 -->
+    <path d="M30 200 C32 156 64 140 100 140 C136 140 168 156 170 200 Z" fill="#3f6fd8"/>
+    <path d="M100 140 C120 140 138 146 150 156 C140 168 124 174 100 174 C76 174 60 168 50 156 C62 146 80 140 100 140 Z" fill="#335ec0"/>
+    <!-- 후드 끈 -->
+    <line x1="90" y1="150" x2="88" y2="178" stroke="#e6e8ee" stroke-width="3" stroke-linecap="round"/>
+    <line x1="110" y1="150" x2="112" y2="178" stroke="#e6e8ee" stroke-width="3" stroke-linecap="round"/>
+
+    <!-- 목 -->
+    <path d="M86 116 H114 V142 C108 148 92 148 86 142 Z" fill="#e8b996"/>
+
+    <!-- 귀 -->
+    <ellipse cx="67" cy="94" rx="7" ry="9" fill="#f1c6a3"/>
+    <ellipse cx="133" cy="94" rx="7" ry="9" fill="#f1c6a3"/>
+
+    <!-- 얼굴 -->
+    <path d="M68 84 C68 62 82 52 100 52 C118 52 132 62 132 84 V96 C132 116 118 130 100 130 C82 130 68 116 68 96 Z" fill="#f6d2b3"/>
+
+    <!-- 머리카락 -->
+    <path d="M64 88 C58 58 76 38 102 38 C124 38 142 52 138 80 C136 88 134 90 132 90 C130 76 124 68 112 66 C100 64 90 70 78 70 C72 72 70 80 68 90 Z" fill="#2a211b"/>
+    <path d="M78 70 C88 58 104 54 118 60 C108 60 98 64 92 70 Z" fill="#3a2e26"/>
+
+    <!-- 눈썹 -->
+    <path d="M80 82 Q88 78 95 81" stroke="#2a211b" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <path d="M105 81 Q112 78 120 82" stroke="#2a211b" stroke-width="3" fill="none" stroke-linecap="round"/>
+
+    <!-- 안경 -->
+    <rect x="76" y="86" width="22" height="16" rx="6" fill="none" stroke="#1b1f29" stroke-width="2.5"/>
+    <rect x="102" y="86" width="22" height="16" rx="6" fill="none" stroke="#1b1f29" stroke-width="2.5"/>
+    <line x1="98" y1="93" x2="102" y2="93" stroke="#1b1f29" stroke-width="2.5"/>
+
+    <!-- 눈 -->
+    <circle cx="87" cy="94" r="2.6" fill="#2a211b"/>
+    <circle cx="113" cy="94" r="2.6" fill="#2a211b"/>
+
+    <!-- 코, 입 -->
+    <path d="M100 98 Q98 106 102 108" stroke="#d9a47f" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <path d="M91 114 Q100 121 109 114" stroke="#9c5a44" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  </g>
+</svg>
